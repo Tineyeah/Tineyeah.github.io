@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="高超 (Chao Gao) — 长安大学人文学院公共管理系讲师、硕士生导师，复旦大学公共管理学博士后，慕尼黑工业大学公派联培博士。研究方向：城市更新精细化治理、人本导向行为与环境互动、交通系统数字化与智能化。" />
+  <meta name="theme-color" content="#faf8f4" />
+  <title>高超 · CHU-Chao Gao · 长安大学人文学院 · 复旦大学博士后</title>
+
+  <!-- Scholarly Serif + Clean Sans + Precision Mono (with graceful local fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <!-- Top Reading Progress Line -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Margin ASCII Twin Whales Canvas (inspired by @不要葱姜蒜 & w-r-s.github.io) -->
+  <canvas id="whale-water" aria-hidden="true"></canvas>
+
+  <!-- Subtle Cursor Orbit Halo & Click Ripple -->
+  <div class="pointer-orbit" id="pointer-orbit" aria-hidden="true"></div>
+
+  <!-- Fixed Liquid-Glass Navigation Header -->
+  <header class="glass-header" role="banner">
+    <a href="#top" class="glass-monogram" aria-label="返回顶部 / Back to top" title="高超 · Chao Gao">
+      <canvas id="monogram-canvas" width="88" height="88" aria-hidden="true"></canvas>
+    </a>
+
+    <nav class="glass-nav" id="glass-nav" aria-label="Primary Navigation">
+      <span class="glass-nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      <a href="#about" class="nav-link active" data-section="about" data-i18n="nav.about">关于</a>
+      <a href="#research" class="nav-link" data-section="research" data-i18n="nav.research">研究</a>
+      <a href="#publications" class="nav-link" data-section="publications" data-i18n="nav.publications">论著</a>
+      <a href="#grants-tools" class="nav-link" data-section="grants-tools" data-i18n="nav.grantsTools">项目与工具</a>
+      <a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">履历与荣誉</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="glass-icon-btn lang-btn" id="lang-toggle" aria-label="切换中英文 / Switch language" title="切换中英文 / Switch Language">
+        <span id="lang-label">EN</span>
+      </button>
+      <button type="button" class="glass-icon-btn theme-btn" id="theme-toggle" aria-label="切换深浅色主题 / Toggle theme" title="切换深浅色 / Toggle Theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Editorial Single-Column Content -->
+  <main id="top" class="page-shell">
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-label="Scholar Introduction">
+      <div class="hero-kicker">
+        <span class="coord-dot" aria-hidden="true"></span>
+        <span class="mono-meta">CHU-Chao Gao · 34.23° N, 108.94° E · 西安 · 上海 · 慕尼黑</span>
+      </div>
+
+      <div class="hero-title-row">
+        <h1 class="hero-name">
+          <span class="name-cn">高超</span>
+          <span class="name-en">Chao Gao</span>
+        </h1>
+        <span class="scholar-seal" aria-label="朱文印章：高超之印" title="高超之印">高超<br/>之印</span>
+        <button type="button" class="copy-bio-btn" id="copy-bio-btn" title="复制学者简介">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span data-i18n="hero.copyBio">复制简介</span>
+        </button>
+      </div>
+
+      <!-- Portrait + Floating Glass Social Dock -->
+      <div class="portrait-cluster">
+        <div class="portrait-frame glass-surface">
+          <img
+            id="portrait-img"
+            src="https://js.chd.edu.cn/_upload/article/images/83/7a/f28ec08f4750b8a0ef83986a59d2/58756d1d-f11a-48d1-b1ad-35107221f5ff_s.jpg"
+            alt="高超教授照片 / Portrait of Chao Gao"
+            loading="eager"
+          />
+          <div class="portrait-fallback" id="portrait-fallback" aria-hidden="true">
+            <span class="fallback-char">高</span>
+            <span class="fallback-sub">CHAO GAO</span>
+          </div>
+        </div>
+
+        <div class="social-dock glass-surface" aria-label="Academic Links">
+          <a href="mailto:chao.gao@chd.edu.cn" class="dock-item" title="Email: chao.gao@chd.edu.cn" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="https://orcid.org/0000-0002-3158-397X" target="_blank" rel="noopener noreferrer" class="dock-item" title="ORCID: 0000-0002-3158-397X" aria-label="ORCID">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10.5v5.5"/><circle cx="8.5" cy="7.8" r="0.6" fill="currentColor"/><path d="M12 10.5h2.2a2.75 2.75 0 0 1 0 5.5H12v-5.5z"/></svg>
+          </a>
+          <a href="https://scholar.google.com/citations?user=mtMMGRYAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer" class="dock-item" title="Google Scholar" aria-label="Google Scholar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </a>
+          <a href="https://www.researchgate.net/profile/Gao-Chao" target="_blank" rel="noopener noreferrer" class="dock-item" title="ResearchGate" aria-label="ResearchGate">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5h5a4 4 0 0 1 0 8H4"/><path d="m9 13 4.5 6"/><path d="M15.5 11.5h4.5v4.5a3.5 3.5 0 1 1-1.2-6.7"/></svg>
+          </a>
+          <a href="https://au.cnki.net/author/personalInfo/000057097432" target="_blank" rel="noopener noreferrer" class="dock-item" title="CNKI 中国知网学者主页" aria-label="CNKI">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </a>
+          <a href="https://js.chd.edu.cn/zzyxzxy/gc1/list.htm" target="_blank" rel="noopener noreferrer" class="dock-item" title="长安大学人文学院官方主页" aria-label="Chang'an University Faculty Page">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          </a>
+          <a href="https://github.com/Tineyeah" target="_blank" rel="noopener noreferrer" class="dock-item" title="GitHub: Tineyeah" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Direct Email & Epigraph -->
+      <div class="hero-identity">
+        <a href="mailto:chao.gao@chd.edu.cn" class="hero-email">chao.gao@chd.edu.cn</a>
+        <div class="hero-affiliations" id="hero-affiliations"></div>
+
+        <blockquote class="hero-epigraph">
+          <p class="epigraph-main" data-i18n="hero.epigraph">观城以数，治城以人。</p>
+          <p class="epigraph-sub" data-i18n="hero.epigraphSub">在计算空间科学与公共人文治理的交汇处，探寻可持续的宜居城市与智慧交通图景。</p>
+        </blockquote>
+      </div>
+
+      <!-- Scholarly Metric Strip -->
+      <div class="metric-strip" id="hero-metrics" aria-label="Academic Metrics"></div>
+
+      <!-- Signature "Meet Me" Interactive Story Trigger -->
+      <div class="meet-me-wrap">
+        <button type="button" class="meet-me-trigger glass-surface" id="intro-play" aria-haspopup="dialog" aria-controls="intro-story">
+          <span class="meet-play-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          </span>
+          <span class="meet-label-group">
+            <span class="meet-title" data-i18n="hero.meetMe">Meet Me · 走近高超</span>
+            <span class="meet-sub" data-i18n="hero.meetMeSub">55 秒交互式学术旅程</span>
+          </span>
+          <span class="meet-line" aria-hidden="true"></span>
+          <span class="meet-duration mono-meta">0:55</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ABOUT -->
+    <section id="about" class="content-section">
+      <div class="section-head">
+        <span class="section-index mono-meta">01</span>
+        <div>
+          <h2 class="section-title" data-i18n="about.title">关于</h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">学术背景与治学理念</p>
+        </div>
+      </div>
+
+      <div class="prose-body" id="about-paragraphs"></div>
+
+      <div class="info-callout glass-surface">
+        <div class="callout-block">
+          <h3 class="callout-title" data-i18n="about.recruitTitle">招生与学术交流</h3>
+          <p class="callout-text" data-i18n="about.recruitBody"></p>
+        </div>
+        <div class="callout-meta-grid">
+          <div>
+            <span class="callout-label" data-i18n="about.officeLabel">办公地址</span>
+            <span class="callout-val" data-i18n="about.officeValue"></span>
+          </div>
+          <div>
+            <span class="callout-label" data-i18n="about.contactLabel">联系方式</span>
+            <span class="callout-val" data-i18n="about.contactValue"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RESEARCH DIRECTIONS WITH LIVE ALGORITHMIC VIGNETTES -->
+    <section id="research" class="content-section">
+      <div class="section-head">
+        <span class="section-index mono-meta">02</span>
+        <div>
+          <h2 class="section-title" data-i18n="research.title">研究方向</h2>
+          <p class="section-subtitle" data-i18n="research.subtitle">数据驱动的人本智慧城市治理 · 每一方向配以实时空间算法微图景</p>
+        </div>
+      </div>
+
+      <div class="research-grid" id="research-grid"></div>
+
+      <div class="keywords-strip">
+        <span class="keywords-label" data-i18n="research.keywordsTitle">ORCID 研究关键词</span>
+        <div class="keywords-list" id="keywords-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PUBLICATIONS (ALL 25 ORCID WORKS) -->
+    <section id="publications" class="content-section">
+      <div class="section-head">
+        <span class="section-index mono-meta">03</span>
+        <div>
+          <h2 class="section-title" data-i18n="publications.title">学术论著</h2>
+          <p class="section-subtitle" data-i18n="publications.subtitle">完整收录 ORCID 登记的 25 篇代表性期刊论文（2020–2026）</p>
+        </div>
+      </div>
+
+      <div class="pub-toolbar">
+        <div class="filter-pills" id="pub-filters" role="tablist" aria-label="Publication categories"></div>
+        <div class="pub-search-wrap glass-surface">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="pub-search" placeholder="检索论文标题、期刊或合作者…" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="pub-list" id="pub-list"></div>
+
+      <div class="pub-footer-actions">
+        <button type="button" class="pill-action-btn glass-surface" id="pub-expand-btn"></button>
+        <p class="pub-external-note">
+          <span data-i18n="publications.externalNote">完整引用统计与中文文献可进一步查阅</span>
+          <a href="https://scholar.google.com/citations?user=mtMMGRYAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a> ·
+          <a href="https://orcid.org/0000-0002-3158-397X" target="_blank" rel="noopener noreferrer">ORCID</a> ·
+          <a href="https://au.cnki.net/author/personalInfo/000057097432" target="_blank" rel="noopener noreferrer">CNKI</a> ·
+          <a href="https://www.researchgate.net/profile/Gao-Chao" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TOOLS & GRANTS -->
+    <section id="grants-tools" class="content-section">
+      <div class="section-head">
+        <span class="section-index mono-meta">04</span>
+        <div>
+          <h2 class="section-title" data-i18n="grantsTools.title">自研科研工具与项目</h2>
+          <p class="section-subtitle" data-i18n="grantsTools.subtitle">经世致用的开源效率小器物，以及主持与参与的科研课题</p>
+        </div>
+      </div>
+
+      <!-- Self-built Tools -->
+      <div class="subsection-block">
+        <div class="subsection-header">
+          <h3 class="subsection-title" data-i18n="grantsTools.toolsHeading">自研在线科研工具</h3>
+          <p class="subsection-desc" data-i18n="grantsTools.toolsDesc"></p>
+        </div>
+        <div class="tools-grid" id="tools-grid"></div>
+      </div>
+
+      <!-- Funded Projects -->
+      <div class="subsection-block">
+        <div class="subsection-header row-between">
+          <h3 class="subsection-title" data-i18n="grantsTools.grantsHeading">科研项目</h3>
+          <div class="segmented-tabs glass-surface" id="grants-tabs" role="tablist">
+            <button type="button" class="seg-btn active" data-grant-tab="pi" role="tab" aria-selected="true" data-i18n="grantsTools.tabPi">主持项目 (5)</button>
+            <button type="button" class="seg-btn" data-grant-tab="participant" role="tab" aria-selected="false" data-i18n="grantsTools.tabParticipant">参与项目 (4)</button>
+          </div>
+        </div>
+        <div class="grants-list" id="grants-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EXPERIENCE, TEACHING, SERVICE & HONORS -->
+    <section id="experience" class="content-section">
+      <div class="section-head">
+        <span class="section-index mono-meta">05</span>
+        <div>
+          <h2 class="section-title" data-i18n="experience.title">履历、教学与荣誉</h2>
+          <p class="section-subtitle" data-i18n="experience.subtitle">从长安到慕尼黑，再到复旦的求索与育人轨迹</p>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="subsection-block">
+        <h3 class="subsection-title" data-i18n="experience.timelineHeading">工作与教育履历</h3>
+        <ol class="timeline-list" id="timeline-list"></ol>
+      </div>
+
+      <!-- Teaching + Service Two-Column Editorial Split -->
+      <div class="editorial-split">
+        <div class="subsection-block">
+          <h3 class="subsection-title" data-i18n="experience.teachingHeading">开授课程</h3>
+          <div id="teaching-container"></div>
+        </div>
+
+        <div class="subsection-block">
+          <h3 class="subsection-title" data-i18n="experience.serviceHeading">学术兼职与期刊服务</h3>
+          <div id="service-container"></div>
+        </div>
+      </div>
+
+      <!-- Honors & Student Mentorship -->
+      <div class="subsection-block">
+        <div class="subsection-header row-between">
+          <h3 class="subsection-title" data-i18n="experience.honorsHeading">荣誉奖励与育人成果</h3>
+          <div class="segmented-tabs glass-surface" id="honors-tabs" role="tablist">
+            <button type="button" class="seg-btn active" data-honor-tab="personal" role="tab" aria-selected="true" data-i18n="experience.tabPersonal">个人荣誉奖励 (9)</button>
+            <button type="button" class="seg-btn" data-honor-tab="student" role="tab" aria-selected="false" data-i18n="experience.tabStudent">指导学生获奖 (11)</button>
+          </div>
+        </div>
+        <div class="honors-list" id="honors-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER LANDSCAPE (Song Ink-Wash Qinling Horizon + Attribution) -->
+  <footer class="mountain-footer" role="contentinfo">
+    <div class="footer-backdrop" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p class="footer-motto" data-i18n="footer.motto">格物致知 · 经世致用</p>
+      <p class="footer-submotto" data-i18n="footer.submotto">Measure the city with rigor; govern the city with warmth.</p>
+
+      <div class="footer-actions">
+        <a href="mailto:chao.gao@chd.edu.cn" class="footer-glass-btn primary">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span data-i18n="footer.btnEmail">致信交流</span>
+        </a>
+        <a href="https://js.chd.edu.cn/zzyxzxy/gc1/list.htm" target="_blank" rel="noopener noreferrer" class="footer-glass-btn">
+          <span data-i18n="footer.btnOfficial">长安大学主页</span>
+        </a>
+        <a href="https://orcid.org/0000-0002-3158-397X" target="_blank" rel="noopener noreferrer" class="footer-glass-btn">
+          <span data-i18n="footer.btnOrcid">ORCID 档案</span>
+        </a>
+      </div>
+
+      <div class="footer-meta">
+        <p class="footer-name" data-i18n="footer.nameLine">高超 · CHU-Chao Gao ｜ 长安大学人文学院 · 复旦大学博士后</p>
+        <p class="footer-updated">
+          <span data-i18n="footer.updatedPrefix">更新于</span>
+          <span id="footer-updated-date">2026 年 12 月</span>
+        </p>
+        <p class="footer-attribution">
+          <span data-i18n="footer.attributionLead">主页液态玻璃交互理念与算法故事架构致敬并参考自</span>
+          <a href="https://w-r-s.github.io/" target="_blank" rel="noopener noreferrer">w-r-s.github.io</a>
+          (<a href="https://github.com/w-r-s/w-r-s.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.attributionNote">开源参考源码</a>)<br />
+          <span data-i18n="footer.attributionWhale">字符双鲸灵感源自 @不要葱姜蒜</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN INTERACTIVE "MEET ME" STORY DIALOG -->
+  <dialog id="intro-story" class="story-dialog" aria-label="Meet Me Interactive Story">
+    <div class="story-sky" id="story-sky" aria-hidden="true"></div>
+    <canvas id="story-canvas" aria-hidden="true"></canvas>
+
+    <div class="story-chrome">
+      <!-- Top Bar: 5-segment Progress Track + Bilingual Toggle + Skip -->
+      <div class="story-topbar">
+        <div class="story-tracks" id="story-tracks" role="tablist" aria-label="Story scenes"></div>
+        <div class="story-top-actions">
+          <div class="story-lang-switch" role="group" aria-label="Story language">
+            <button type="button" class="story-lang-btn active" data-story-lang="zh">中</button>
+            <button type="button" class="story-lang-btn" data-story-lang="en">EN</button>
+          </div>
+          <button type="button" class="story-skip-btn" id="story-close">
+            <span data-i18n="story.skip">跳过</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Editorial Narrative Stage -->
+      <div class="story-stage" id="story-stage"></div>
+
+      <!-- Bottom Playback Controls & Algorithm Credit -->
+      <div class="story-bottombar">
+        <div class="story-algo-credit">
+          <span data-i18n="story.poweredBy">算法驱动</span>
+          <a id="story-algo-link" href="#" target="_blank" rel="noopener noreferrer">Boids</a>
+        </div>
+
+        <div class="story-controls">
+          <button type="button" class="story-ctrl-circle" id="story-prev" aria-label="Previous scene">←</button>
+          <button type="button" class="story-ctrl-pill" id="story-playpause">暂停</button>
+          <button type="button" class="story-ctrl-circle" id="story-next" aria-label="Next scene">→</button>
+        </div>
+
+        <div class="story-hint" data-i18n="story.hint">轻点画布可与当前算法实时交互 · 方向键切换场景</div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Floating Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/ascii-ocean.js"></script>
+  <script src="assets/algorithms.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
